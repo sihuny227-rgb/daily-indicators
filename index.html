@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>매일 경기 지표 체크</title>
+<meta name="claude:search" content="매일 확인할 경기·시장 지표 사이트 9개를 모은 한국어 링크 페이지. 링크를 열면 오늘 확인한 것으로 표시되고, 날짜가 바뀌면 초기화된다. 하늘색 바탕에 진행 숫자와 목록이 있는 데일리 체크리스트, 북마크 대시보드, 시작 페이지.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f5fa);--soft:light-dark(#3a5663,#a4c1cd);--line:light-dark(#a9cddb,#24485a);--hot:light-dark(#d3125f,#ff6ba3);--on:light-dark(#fff,#06222e);--hover:light-dark(#cbe7f1,#0c3040)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1160px;margin:auto;padding:clamp(24px,5vw,64px) max(16px,4vw);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:start}
+header{position:sticky;top:40px}
+h1{font-size:clamp(32px,3.6vw,44px);line-height:1.15;margin:0 0 8px}
+header p{margin:0;color:var(--soft)}
+#n{display:block;font:500 clamp(88px,13vw,168px)/1 "Space Grotesk",sans-serif;margin-top:24px}
+#n small{font-size:.35em;color:var(--soft)}
+.bar{height:10px;background:var(--line);margin:12px 0}
+#b{height:100%;width:0;background:var(--hot);transition:width .25s}
+button{font:inherit;color:inherit;background:none;cursor:pointer}
+#r{min-height:44px;padding:0;border:0;text-decoration:underline;text-underline-offset:4px}
+h2{font-size:18px;margin:32px 0 6px}section:first-child h2{margin-top:0}
+ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+li{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+a{flex:1;padding:14px 8px;color:inherit;text-decoration:none}
+a:hover{background:var(--hover)}
+a b{display:block;font-size:19px;line-height:1.4}a:hover b{text-decoration:underline;text-underline-offset:4px}
+a span{display:block;font-size:15px;color:var(--soft)}
+a i{font-style:normal;font-size:14px;color:var(--hot)}
+li button{flex:none;width:44px;height:44px;margin-left:8px;border:0;display:grid;place-items:center}
+li button::before{content:"";width:26px;height:26px;border:2px solid var(--ink);border-radius:50%}
+li button[aria-pressed=true]::before{content:"✓";background:var(--hot);border-color:var(--hot);color:var(--on);font:700 16px/22px sans-serif;text-align:center}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media(max-width:640px){main{grid-template-columns:minmax(0,1fr)}header{position:static}#n{font-size:72px;margin-top:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main>
+<header><h1>매일 경기 지표 체크</h1><p id="d"></p>
+<div role="status"><span id="n">0<small> / 9</small></span></div><div class="bar"><div id="b"></div></div>
+<p>링크를 열면 확인 표시가 되고, 날짜가 바뀌면 초기화됩니다.</p><button id="r">표시 모두 지우기</button></header>
+<div>
+<section><h2>뉴스와 매크로</h2><ul>
+<li><a href="https://donsnews.com/#news"><b>DONS 뉴스</b><span>월가 소식과 리포트 요약</span><i>donsnews.com, 본문은 로그인 필요</i></a></li>
+<li><a href="https://radar.growth-papa.com/#macro"><b>Growth Papa 레이더</b><span>매크로 화면</span><i>radar.growth-papa.com</i></a></li>
+</ul></section>
+<section><h2>미국 금리</h2><ul>
+<li><a href="https://fred.stlouisfed.org/series/T10Y2Y"><b>10년–2년 국채 금리차</b><span>0 아래면 장단기 금리 역전. 경기 침체의 선행 신호로 자주 쓰입니다.</span><i>FRED, T10Y2Y</i></a></li>
+<li><a href="https://fred.stlouisfed.org/series/THREEFYTP10"><b>10년물 기간 프리미엄</b><span>장기채를 보유하는 대가로 요구하는 추가 금리. 오르면 장기 금리 상승 압력입니다.</span><i>FRED, THREEFYTP10</i></a></li>
+<li><a href="https://tradingeconomics.com/united-states/10-year-tips-yield"><b>10년물 TIPS 금리</b><span>물가를 뺀 실질금리. 오르면 대체로 성장주와 금에 부담입니다.</span><i>Trading Economics</i></a></li>
+</ul></section>
+<section><h2>투자 심리</h2><ul>
+<li><a href="https://edition.cnn.com/markets/fear-and-greed"><b>CNN 공포·탐욕 지수</b><span>미국 증시 심리, 0은 극단적 공포, 100은 극단적 탐욕</span><i>CNN Business</i></a></li>
+<li><a href="https://en.macromicro.me/charts/144294/global-major-countries-mm-fear-and-greed-index"><b>주요국 공포·탐욕 지수</b><span>나라별 투자 심리 비교</span><i>MacroMicro</i></a></li>
+</ul></section>
+<section><h2>밸류에이션</h2><ul>
+<li><a href="https://en.macromicro.me/series/20052/sp500-forward-pe-ratio"><b>S&amp;P 500 선행 PER</b><span>예상 이익 대비 주가 수준. 과거 평균보다 높을수록 비싼 편으로 봅니다.</span><i>MacroMicro</i></a></li>
+</ul></section>
+<section><h2>시장 전반</h2><ul>
+<li><a href="https://kr.investing.com/portfolio/?portfolioID=ZGcxamc2NmlmMjswbj5lYg%3D%3D"><b>관심 주요 시장 지표</b><span>Investing.com에 모아 둔 관심 지표 목록</span><i>kr.investing.com, 로그인 필요할 수 있음</i></a></li>
+</ul></section>
+</div></main>
+<script>{
+const $=i=>document.getElementById(i),K='daily-indicators',L=[...document.querySelectorAll('li a')];
+const today=()=>{const t=new Date();return[t.getFullYear(),t.getMonth()+1,t.getDate()].join('-')};
+let s={day:today(),done:[]};
+const load=()=>{try{s=JSON.parse(localStorage.getItem(K))||s}catch{}if(s.day!==today())s={day:today(),done:[]}};
+const draw=()=>{
+ $('d').textContent=new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+ const c=L.filter(a=>{const on=s.done.includes(a.href);a.nextElementSibling.setAttribute('aria-pressed',on);return on}).length;
+ $('n').firstChild.data=c;$('b').style.width=c/L.length*100+'%'};
+const set=(h,on)=>{load();s.done=s.done.filter(x=>x!==h);if(on)s.done.push(h);try{localStorage.setItem(K,JSON.stringify(s))}catch{}draw()};
+for(const a of L){a.target='_blank';a.rel='noopener';
+ const b=document.createElement('button');b.setAttribute('aria-label',a.querySelector('b').textContent+' 확인함');a.after(b);
+ b.onclick=()=>set(a.href,b.getAttribute('aria-pressed')!=='true');
+ a.addEventListener('click',()=>set(a.href,true));a.addEventListener('auxclick',e=>e.button===1&&set(a.href,true))}
+$('r').onclick=()=>{s={day:today(),done:[]};try{localStorage.setItem(K,JSON.stringify(s))}catch{}draw()};
+const go=()=>{load();draw()};go();setInterval(go,60000);
+addEventListener('visibilitychange',go);addEventListener('storage',go);
+}</script></body></html>
