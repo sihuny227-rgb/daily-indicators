@@ -110,7 +110,7 @@ const ev=async()=>{try{
  $('sg').querySelectorAll('span').forEach(e=>e.remove());
  for(const k of[-2,-1,0,1,2]){const e=el('span',(k?sg(k)+'σ':'평균')+'\n'+(p.mean+k*p.sd).toFixed(1));e.style.left=(k+3)/6*100+'%';$('sg').append(e)}
  $('mk').style.left=(Math.max(-2.7,Math.min(2.7,p.z))+3)/6*100+'%';$('mk').firstChild.textContent=sg(p.z)+'σ';
- $('es').textContent=`현재 ${p.value}배, 5년 평균 ${p.mean}배, 표준편차 ${p.sd}. MacroMicro 공개 차트의 약 8주 간격 값 ${p.n}개로 계산해, 일별 데이터로 낸 값과 조금 다를 수 있습니다.`;
+ $('es').textContent=`현재 ${p.value}배, 5년 평균 ${p.mean}배, 표준편차 ${p.sd}. MacroMicro 차트의 약 ${Math.round(261/p.n)}주 간격 값 ${p.n}개로 계산해, 일별 데이터로 낸 값과 조금 다를 수 있습니다.`;
  const W={1:'우호',0:'중립','-1':'부담'};
  $('ei').replaceChildren(...d.items.map(i=>{const l=el('li',''),v=el('div',i.name);v.append(el('small',[i.note,i.date.slice(5).replace('-','/')+' 기준'].filter(Boolean).join(', ')));l.append(v,el('strong',i.value),el('em',W[i.score],i.score<0?'bad':''));return l}));
  $('ew').replaceChildren(...d.watch.map(t=>el('li',t)));
