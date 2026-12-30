@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>매일 경기 지표 체크</title>
-<meta name="claude:search" content="매일 확인할 경기·시장 지표 사이트 9개를 모은 한국어 링크 페이지. 링크를 열면 오늘 확인한 것으로 표시되고, 날짜가 바뀌면 초기화된다. 하늘색 바탕에 진행 숫자와 목록이 있는 데일리 체크리스트, 북마크 대시보드, 시작 페이지.">
+<meta name="claude:search" content="매일 확인할 경기·시장 지표 사이트 9개를 모은 한국어 링크 페이지. 맨 위에 매일 갱신되는 종합 평가와 S&P 500 선행 PER의 5년 시그마 위치가 있다. 링크를 열면 오늘 확인한 것으로 표시되고, 날짜가 바뀌면 초기화된다. 하늘색 바탕에 진행 숫자와 목록이 있는 데일리 체크리스트, 북마크 대시보드, 시작 페이지.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -31,6 +31,20 @@ li button{flex:none;width:44px;height:44px;margin-left:8px;border:0;display:grid
 li button::before{content:"";width:26px;height:26px;border:2px solid var(--ink);border-radius:50%}
 li button[aria-pressed=true]::before{content:"✓";background:var(--hot);border-color:var(--hot);color:var(--on);font:700 16px/22px sans-serif;text-align:center}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.ev{margin-bottom:44px}.ev p{margin:0 0 10px;max-width:62ch}
+#eh{font-size:clamp(24px,2.6vw,30px);line-height:1.3;margin:4px 0 14px;font-weight:700}
+.tag{display:inline-block;background:var(--ink);color:var(--bg);font-weight:700;padding:2px 12px;margin-right:8px}
+.sub{color:var(--soft);font-size:15px}.old{color:var(--hot);font-weight:700}
+h3{font-size:16px;margin:26px 0 6px}
+.sg{position:relative;height:104px;margin:8px 10px 0}
+.sg div{position:absolute;top:44px;left:0;right:0;height:10px;background:linear-gradient(90deg,var(--line) 0 16.67%,var(--hover) 0 33.33%,var(--soft) 0 66.67%,var(--hover) 0 83.33%,var(--line) 0)}
+.sg span{position:absolute;top:60px;transform:translateX(-50%);font-size:13px;color:var(--soft);white-space:pre;text-align:center;line-height:1.35}
+#mk{position:absolute;top:36px;width:4px;height:26px;margin-left:-2px;background:var(--hot)}
+#mk b{position:absolute;bottom:28px;left:2px;transform:translateX(-50%);white-space:nowrap;color:var(--hot);font:700 20px/1 "Noto Sans KR",sans-serif}
+.it li{padding:10px 0;gap:12px}.it div{flex:1}.it strong{flex:none}.it em{flex:none;width:44px;text-align:right;font-style:normal;font-weight:700}.it .bad{color:var(--hot)}
+.it small{display:block;font-size:14px;color:var(--soft)}
+#ew{margin:0;padding-left:20px;border:0;list-style:disc}#ew li{display:list-item;border:0;padding:2px 0}
+summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700}
 @media(max-width:640px){main{grid-template-columns:minmax(0,1fr)}header{position:static}#n{font-size:72px;margin-top:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -39,6 +53,18 @@ li button[aria-pressed=true]::before{content:"✓";background:var(--hot);border-
 <div role="status"><span id="n">0<small> / 9</small></span></div><div class="bar"><div id="b"></div></div>
 <p>링크를 열면 확인 표시가 되고, 날짜가 바뀌면 초기화됩니다.</p><button id="r">표시 모두 지우기</button></header>
 <div>
+<section class="ev" id="ev" hidden><h2>오늘의 종합 평가</h2>
+<p><span class="tag" id="ev-v"></span><span class="sub" id="ev-d"></span></p>
+<p id="eh"></p><div id="eb"></div>
+<h3>S&amp;P 500 선행 PER, 최근 5년 중 위치</h3>
+<div class="sg" id="sg"><div></div><i id="mk"><b></b></i></div>
+<p class="sub" id="es"></p>
+<h3>지표별 판정</h3><ul class="it" id="ei"></ul>
+<h3>다음에 볼 것</h3><ul id="ew"></ul>
+<details><summary>지난 판정과 기준</summary><ul class="it" id="ey"></ul>
+<p class="sub" style="margin-top:12px">지표마다 우호 +1, 중립 0, 부담 −1을 주고 더해 +2 이상이면 우호적, −2 이하면 부담으로 봅니다. PER은 ±1σ, 실질금리와 기간 프리미엄은 5년 중 40% 이하·80% 이상, 금리차는 0과 0.5%p, CNN은 25·75, MacroMicro는 20·80이 경계입니다.</p></details>
+<p class="sub">Claude가 공개 지표를 읽고 쓴 참고용 시황 정리이며, 투자 권유가 아닙니다. 출처: FRED, MacroMicro, CNN, Investing.com</p></section>
+<p class="sub" id="ex" hidden>종합 평가를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>
 <section><h2>뉴스와 매크로</h2><ul>
 <li><a href="https://donsnews.com/#news"><b>DONS 뉴스</b><span>월가 소식과 리포트 요약</span><i>donsnews.com, 본문은 로그인 필요</i></a></li>
 <li><a href="https://radar.growth-papa.com/#macro"><b>Growth Papa 레이더</b><span>매크로 화면</span><i>radar.growth-papa.com</i></a></li>
@@ -75,5 +101,21 @@ for(const a of L){a.target='_blank';a.rel='noopener';
  a.addEventListener('click',()=>set(a.href,true));a.addEventListener('auxclick',e=>e.button===1&&set(a.href,true))}
 $('r').onclick=()=>{s={day:today(),done:[]};try{localStorage.setItem(K,JSON.stringify(s))}catch{}draw()};
 const go=()=>{load();draw()};go();setInterval(go,60000);
+const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e},sg=x=>(x>0?'+':x<0?'−':'')+Math.abs(x);
+const ev=async()=>{try{
+ const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json(),p=d.raw.per;
+ const [y,m,a]=d.date.split('-').map(Number),n=new Date(),age=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(y,m-1,a))/864e5);
+ $('ev-v').textContent=d.verdict;$('ev-d').textContent=`${m}월 ${a}일 평가, 합계 ${sg(d.score)}점`+(age>1?` (${age}일 전 내용)`:'');$('ev-d').classList.toggle('old',age>1);
+ $('eh').textContent=d.headline;$('eb').replaceChildren(...d.body.map(t=>el('p',t)));
+ $('sg').querySelectorAll('span').forEach(e=>e.remove());
+ for(const k of[-2,-1,0,1,2]){const e=el('span',(k?sg(k)+'σ':'평균')+'\n'+(p.mean+k*p.sd).toFixed(1));e.style.left=(k+3)/6*100+'%';$('sg').append(e)}
+ $('mk').style.left=(Math.max(-2.7,Math.min(2.7,p.z))+3)/6*100+'%';$('mk').firstChild.textContent=sg(p.z)+'σ';
+ $('es').textContent=`현재 ${p.value}배, 5년 평균 ${p.mean}배, 표준편차 ${p.sd}. MacroMicro 공개 차트의 약 8주 간격 값 ${p.n}개로 계산해, 일별 데이터로 낸 값과 조금 다를 수 있습니다.`;
+ const W={1:'우호',0:'중립','-1':'부담'};
+ $('ei').replaceChildren(...d.items.map(i=>{const l=el('li',''),v=el('div',i.name);v.append(el('small',[i.note,i.date.slice(5).replace('-','/')+' 기준'].filter(Boolean).join(', ')));l.append(v,el('strong',i.value),el('em',W[i.score],i.score<0?'bad':''));return l}));
+ $('ew').replaceChildren(...d.watch.map(t=>el('li',t)));
+ $('ey').replaceChildren(...d.history.slice(-14).reverse().map(h=>{const l=el('li','');l.append(el('div',h.date),el('strong','PER '+sg(h.z)+'σ, '+sg(h.score)+'점'),el('em',h.verdict));l.lastChild.style.width='56px';return l}));
+ $('ev').hidden=false;$('ex').hidden=true}catch{$('ex').hidden=!$('ev').hidden}};
+ev();addEventListener('visibilitychange',()=>document.hidden||ev());
 addEventListener('visibilitychange',go);addEventListener('storage',go);
 }</script></body></html>
